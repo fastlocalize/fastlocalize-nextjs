@@ -10,9 +10,6 @@ import { localeConfig } from "@/i18n/config";
 // Validate config on startup
 validateLocaleConfig(localeConfig);
 
-export async function generateStaticParams() {
-  return localeConfig.locales.map((locale) => ({ locale }));
-}
 
 interface LayoutProps {
   children: React.ReactNode;

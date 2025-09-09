@@ -42,6 +42,7 @@ export default function FastLocalizeProvider({
     }
 
     try {
+      console.log(`publishing missing key ${key}`)
       const res = await fetch(
         `${apiUrl}/api/projects/${projectId}/liveboxes/${livebox}/translations`,
         {

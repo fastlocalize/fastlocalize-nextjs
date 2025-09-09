@@ -1,6 +1,6 @@
 {
   "name": "@fastlocalize/nextjs",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "FastLocalize Next.js plugin for seamless i18n integration",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -31,7 +31,7 @@
   "author": "FastLocalize",
   "license": "MIT",
   "peerDependencies": {
-    "next-intl": ">=3.0.0"
+    "next-intl": ">=4.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",
