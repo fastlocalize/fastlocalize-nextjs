@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linting
+        run: npm run lint --if-present
+
+      - name: Build project
+        run: npm run build
+
+      - name: Check build outputs
+        run: |
+          if [ ! -d "dist" ]; then
+            echo "Build failed: dist directory not found"
+            exit 1
+          fi
+          if [ ! -f "dist/index.js" ]; then
+            echo "Build failed: index.js not found in dist"
+            exit 1
+          fi
+          if [ ! -f "dist/index.d.ts" ]; then
+            echo "Build failed: index.d.ts not found in dist"
+            exit 1
+          fi
+          echo "Build outputs verified successfully"
+
+  validate-package:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Pack package
+        run: npm pack
+
+      - name: Verify package contents
+        run: |
+          PACKAGE_FILE=$(ls *.tgz)
+          tar -tzf $PACKAGE_FILE | head -20
+          echo "Package size: $(ls -lh $PACKAGE_FILE | awk '{print $5}')"
+          
+          # Check that essential files are included
+          if ! tar -tzf $PACKAGE_FILE | grep -q "dist/index.js"; then
+            echo "Error: dist/index.js not found in package"
+            exit 1
+          fi
+          
+          if ! tar -tzf $PACKAGE_FILE | grep -q "dist/index.d.ts"; then
+            echo "Error: dist/index.d.ts not found in package"
+            exit 1
+          fi
+          
+          if ! tar -tzf $PACKAGE_FILE | grep -q "package.json"; then
+            echo "Error: package.json not found in package"
+            exit 1
+          fi
+          
+          if ! tar -tzf $PACKAGE_FILE | grep -q "README.md"; then
+            echo "Error: README.md not found in package"
+            exit 1
+          fi
+          
+          echo "Package validation passed"
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: '*.tgz'
+          retention-days: 7

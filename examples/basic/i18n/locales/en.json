@@ -1,0 +1,13 @@
+{
+  "HomePage": {
+    "title": "Welcome to FastLocalize",
+    "description": "This is a demonstration of FastLocalize Next.js plugin integration.",
+    "navigation": "Navigation",
+    "aboutLink": "About Us",
+    "contactLink": "Contact",
+    "features": "Features",
+    "feature1": "Automatic missing key detection and submission",
+    "feature2": "Seamless Next.js App Router integration",
+    "feature3": "Real-time translation management"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@fastlocalize/nextjs",
+  "version": "0.1.0-alpha.1",
+  "description": "FastLocalize Next.js plugin for seamless i18n integration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run clean && npm run build",
+    "prepack": "npm run build",
+    "release": "npm run build && npm publish",
+    "release:alpha": "npm run build && npm publish --tag alpha",
+    "version:patch": "npm version patch",
+    "version:minor": "npm version minor",
+    "version:major": "npm version major",
+    "version:alpha": "npm version prerelease --preid=alpha"
+  },
+  "keywords": [
+    "nextjs",
+    "i18n",
+    "fastlocalize",
+    "localization",
+    "translation"
+  ],
+  "author": "FastLocalize",
+  "license": "MIT",
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "react": ">=17.0.0",
+    "next-intl": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fastlocalize/fastlocalize.git",
+    "directory": "plugin/nextjs"
+  }
+}
