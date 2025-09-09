@@ -31,8 +31,6 @@
   "author": "FastLocalize",
   "license": "MIT",
   "peerDependencies": {
-    "next": ">=13.0.0",
-    "react": ">=17.0.0",
     "next-intl": ">=3.0.0"
   },
   "devDependencies": {

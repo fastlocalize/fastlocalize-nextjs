@@ -1,5 +1,5 @@
 // Main exports
-export { default as FastLocalizeProvider } from "./provider";
+export { default as FastLocalizeProvider, FastLocalizeConfig, FastLocalizeProviderProps } from "./provider";
 export { createFastLocalizeRouting } from "./routing";
 export { createFastLocalizeMiddleware, defaultConfig as defaultMiddlewareConfig } from "./middleware";
 export { createFastLocalizeRequestConfig } from "./request";
@@ -10,11 +10,7 @@ export { withFastLocalize } from "./next-config";
 export * from "./hooks";
 
 // Types
-export type {
-  FastLocalizeConfig,
-  LocaleConfig,
-  FastLocalizeProviderProps,
-} from "./types";
+export type { LocaleConfig } from "./types";
 
 // Utilities
-export { useTranslations as useT } from "next-intl";
+export { useTranslations } from "next-intl";
